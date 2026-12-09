@@ -1,23 +1,29 @@
-
 pipeline {
-
     agent {
         label 'python'
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
             }
         }
 
-        stage('Launch Python Application') {
+        stage('Tests Unitaires (Pytest)') {
             steps {
-                sh 'python3 --version'
-                sh 'python3 -m pip install -r requirements.txt'
-                sh 'python3 run.py'
+                sh '''
+                python3 -m venv .venv
+                . .venv/bin/activate
+                pip install -r requirements.txt
+                pytest -v
+                '''
+            }
+        }
+
+        stage('Build Image Docker') {
+            steps {
+                sh 'docker build -t equipement_image:${BUILD_NUMBER} -t equipement_image:latest .'
             }
         }
     }
