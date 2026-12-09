@@ -94,3 +94,4 @@ Les étudiants reçoivent le code de l'application et doivent réaliser eux-mêm
 Ils doivent également versionner le projet avec Git et configurer le pipeline Jenkins selon le sujet d'examen.
 
 Modification du fichier README pour l'examen.
+Validation finale du declenchement automatique Jenkins. 
