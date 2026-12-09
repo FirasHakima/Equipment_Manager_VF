@@ -95,3 +95,4 @@ Ils doivent également versionner le projet avec Git et configurer le pipeline J
 
 Modification du fichier README pour l'examen.
 Validation finale du declenchement automatique Jenkins. 
+Verification branche config-exam sur Jenkins. 
